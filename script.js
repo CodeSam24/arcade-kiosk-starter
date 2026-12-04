@@ -98,3 +98,66 @@ mysteryBox.classList.add('highlight');
 console.log(mysteryBox.classList.contains('highlight'));
 mysteryBox.classList.remove('highlight');
 console.log(mysteryBox.classList.contains('highlight'));
+
+//                         Day 4
+
+theme-badge.removeAttribute(`disabled`);
+theme-badge.setAttribute(`title`, `Switch light and dark`);
+
+function switchTheme() {
+    document.body.classList.toggle(`light`);
+    if (document.body.classList.contains(`light`)) {
+        badge.textContent = `Theme: light`
+    } else {
+        badge.textContent = `Theme: dark`
+}
+}
+theme-badge.addEventListener(`click`, switchTheme);
+
+function glowOn() {
+    tickets.classList.add("highlight");
+}
+function glowOff() {
+    tickets.classList.remove("highlight");
+}
+tickets.addEventListener("mouseover", glowOn);
+tickets.addEventListener("mouseout", glowOff);
+
+function bannerHidden() {
+    banner.setAttribute("hidden", "");
+}
+
+banner.addEventListener("dblclick", bannerHidden);
+
+const playerCardLeft = document.querySelector(`.player-card`)
+const ticketAdd = document.createElement(`p`)
+ticketAdd.textContent = `+10 Tickets`
+ticketAdd.classList.add(`theme-button`)
+playerCardLeft.append(ticketAdd)
+
+function addTickets() {
+    tickets.textContent = Number(tickets.textContent) + 10
+    checkTickets()
+}
+
+ticketAdd.addEventListener("click", addTickets)
+
+const ticketSubtract = document.createElement(`p`)
+ticketSubtract.textContent = `-10 Tickets`
+ticketSubtract.classList.add(`theme-button`)
+playerCardLeft.append(ticketSubtract)
+
+function subtractTickets() {
+    if (tickets.textContent > 1){
+        tickets.textContent = Number(tickets.textContent) - 10
+    } else {
+        console.error(`Insufficient tickets to subtract`)
+    }
+    checkTickets()
+}
+
+ticketSubtract.addEventListener("click", subtractTickets)
+
+if (tickets >=250) {
+    statusBadge.textContent = "<strong>Jackpot!</strong>";
+}
